@@ -1,19 +1,53 @@
 # Menu Drawer
 
-Hide chosen apps' menu bar icons on macOS 27, and show them by clicking one icon.
+Tidy up a crowded Mac menu bar. Choose which apps' icons to hide, and click the chevron when you need them.
 
-    ./build.sh install
+![Menu Drawer: the menu bar with icons hidden, with them shown, and the Settings window](docs/screenshot.png)
 
-In Settings, drag apps from Shown to Hidden (or click them). Click the chevron in the menu bar to show the
-hidden icons, and again to hide them. Right-click it for Settings and Quit. `open menudrawer://toggle` does the same as a click.
+*Illustration with example apps.*
 
-- Must run from /Applications, or macOS hides this app's own icon too.
-- Other apps can be affected the same way: Nits, run from its build folder, was hidden whenever anything was,
-  even when not chosen. Installing such apps in /Applications should fix it.
-- Quitting (or a crash) brings every icon back.
-- Hiding is per app. Apple's own controls (Wi-Fi, battery, …) are managed in System Settings › Menu Bar.
-- Accessibility permission is optional; it narrows the list to apps that really have an icon.
-  Rebuilding changes the app's signature, so the permission has to be granted again.
-- It relies on an undocumented macOS 27 interface (see `MenuBarConcealment.h`), which an update could break.
-  While icons are hidden, others report that macOS also hides Now Playing and Focus, and that clicking the clock
-  doesn't open Notification Center.
+## Features
+
+- **Pick icons by app.** Drag them between Shown and Hidden, or click one to move it.
+- **One click to show or hide.** The chevron sits in the menu bar next to your other icons.
+- **Hides again by itself**, if you want, after 5 to 60 seconds.
+- **Nothing gets stuck.** Quit the app, or if it crashes, every icon comes back.
+- **Scriptable.** `open menudrawer://toggle` does the same as clicking the chevron.
+
+## Install
+
+You need macOS 27 and Xcode.
+
+```sh
+git clone https://github.com/Elbani/menu-drawer.git
+cd menu-drawer
+./build.sh install
+```
+
+This builds the app, copies it to `/Applications` and opens it. It has to run from there: macOS hides
+the chevron too if the app runs from another folder.
+
+## Use
+
+1. Click the chevron. Settings opens the first time.
+2. Move the apps you want out of sight to **Hidden**.
+3. Click the chevron to show them, and again to hide them.
+
+Right-click the chevron for Settings and Quit. **Open at login** and automatic hiding are in the General tab.
+
+Settings lists every running app until you allow Accessibility access, which is optional. With it, the list
+shows only apps that have a menu bar icon. Rebuilding the app means granting access again.
+
+## Good to know
+
+- **Apps outside an Applications folder** are hidden whenever anything else is. Settings warns you about them;
+  move the app to `/Applications` and reopen it.
+- **Apple's own controls**, such as Wi-Fi and battery, can't be hidden here. Use System Settings › Menu Bar.
+- **Side effects of hiding:** other apps that use the same method report that macOS also hides Now Playing and
+  Focus, and that clicking the clock doesn't open Notification Center, until the icons are shown again.
+- **It could break.** macOS 27 has no public way to do this, so the app relies on an undocumented system
+  interface (see [`MenuBarConcealment.h`](Sources/MenuBarConcealment.h)). That also rules out the App Store.
+
+## Uninstall
+
+Quit Menu Drawer from its right-click menu, then move it from `/Applications` to the Trash.
