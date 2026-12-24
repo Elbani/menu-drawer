@@ -16,7 +16,17 @@ Tidy up a crowded Mac menu bar. Choose which apps' icons to hide, and click the 
 
 ## Install
 
-You need macOS 27 and Xcode.
+You need macOS 27.
+
+1. Download the `.dmg` from the [latest release](https://github.com/Elbani/menu-drawer/releases/latest).
+2. Open it and drag Menu Drawer to **Applications**.
+3. Open Menu Drawer from Applications.
+
+The app is signed and notarized by Apple.
+
+### Build it yourself
+
+With Xcode installed:
 
 ```sh
 git clone https://github.com/Elbani/menu-drawer.git
@@ -36,7 +46,8 @@ the chevron too if the app runs from another folder.
 Right-click the chevron for Settings and Quit. **Open at login** and automatic hiding are in the General tab.
 
 Settings lists every running app until you allow Accessibility access, which is optional. With it, the list
-shows only apps that have a menu bar icon. Rebuilding the app means granting access again.
+shows only apps that have a menu bar icon. If you build the app yourself, each
+rebuild means granting access again.
 
 ## Good to know
 
